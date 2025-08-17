@@ -51,6 +51,9 @@ class FastLedRenderer : public Renderer {
     // based on looking at FastLED's clockless_rmt_esp32.c and the header documentation for ESP32 esp_intr_alloc().
     ledController_ = setupFunction_(ledsFastLed_, numLeds_);
     setupFunction_ = nullptr;
+#ifdef JL_COLOR_CORRECTION
+    ledController_->setCorrection(CRGB(JL_COLOR_CORRECTION));
+#endif
   }
 
   ~FastLedRenderer();

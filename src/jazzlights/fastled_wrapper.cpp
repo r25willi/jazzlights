@@ -64,6 +64,12 @@ CRGB ColorFromPalette(const TProgmemRGBPalette16& pal, uint8_t index, uint8_t br
     blue1 += blue2;
   }
 
+#ifdef JL_COLOR_CORRECTION
+  red1 = scale8(red1, (JL_COLOR_CORRECTION >> 16) & 0xff);
+  green1 = scale8(green1, (JL_COLOR_CORRECTION >> 8) & 0xff);
+  blue1 = scale8(blue1, (JL_COLOR_CORRECTION) & 0xff);
+#endif
+
   if (brightness == 0) {
     red1 = 0;
     green1 = 0;
